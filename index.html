@@ -54,7 +54,7 @@ function render(){
   const back = params.get("back") || "", b = document.getElementById("back");
   if (/^https:\/\/claude\.ai\//.test(back)) {
     b.hidden = false; b.href = back;
-    b.onclick = e => { e.preventDefault(); try { window.close(); } catch (_) {} setTimeout(() => { location.href = back; }, 250); };
+    b.onclick = e => { e.preventDefault(); location.href = back; };
   } else b.hidden = true;
   const title = (params.get("title") || "").slice(0, 60), h1 = document.getElementById("h1");
   if (title) { h1.textContent = title; document.title = title; }
