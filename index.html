@@ -72,11 +72,11 @@ function render(){
   const big = params.get("big") === "1";
   g.innerHTML = list.map(([p, id, h, lpd, m], i) => {
     const hd = h || (ok(String(m.h || "")) ? m.h : "");
-    const src = p === "tt" ? `https://www.tiktok.com/embed/v2/${id}` : `https://www.instagram.com/reel/${id}/embed`;
+    const src = p === "tt" ? `https://www.tiktok.com/player/v1/${id}?music_info=1&description=0&rel=0&native_context_menu=0&closed_caption=0&progress_bar=1&play_button=1&volume_control=1&fullscreen_button=1&timestamp=1` : `https://www.instagram.com/reel/${id}/embed`;
     const url = p === "tt" ? `https://www.tiktok.com/@${hd || "_"}/video/${id}` : `https://www.instagram.com/reel/${id}/`;
     const s = k => String(m[k] || "").slice(0, 600);
     return `<div class="v${big && i === 0 ? " big" : ""}"><a class="who" href="${esc(url)}" target="_blank" rel="noopener">${p === "tt" ? TT : IG}${hd ? "@" + esc(hd) : (p === "tt" ? "TikTok" : "Instagram")}</a>
-      <div class="frame"><iframe src="${esc(src)}" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="frame"><iframe data-p="${p}" data-src="${esc(src)}" src="${esc(src)}" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
       ${s("t") ? `<div class="t">${esc(s("t"))}</div>` : ""}
       ${s("k") ? `<div><div class="lab">Hook</div><div class="k">${esc(s("k"))}</div></div>` : ""}
       ${s("n") ? `<div><div class="lab">Notes</div><div class="n">${esc(s("n"))}</div></div>` : ""}
@@ -87,6 +87,20 @@ function render(){
 document.addEventListener("click", async e => { const b = e.target.closest("[data-copy]"); if (!b) return; const t = b.dataset.copy; let ok = false;
   try { await navigator.clipboard.writeText(t); ok = true; } catch (_) { const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { ok = document.execCommand("copy"); } catch (_) {} ta.remove(); }
   const o = b.textContent; b.textContent = ok ? "✓ Copied" : "Couldn't copy"; setTimeout(() => { b.textContent = o; }, 1500); });
+/* only one video plays at a time */
+let current = null;
+const stopOthers = keep => {
+  current = keep;
+  document.querySelectorAll("iframe[data-p]").forEach(f => {
+    if (f === keep) return;
+    if (f.dataset.p === "tt") { try { f.contentWindow.postMessage({ "x-tiktok-player": true, type: "pause", value: null }, "*"); } catch (_) {} }
+    else if (f.dataset.played) { f.src = f.dataset.src; delete f.dataset.played; } /* Instagram has no pause control: reloading it stops it */
+  });
+};
+/* tapping into a video moves focus into its frame */
+addEventListener("blur", () => setTimeout(() => { const f = document.activeElement; if (f && f.tagName === "IFRAME" && f.dataset.p) { f.dataset.played = "1"; if (f !== current) stopOthers(f); setTimeout(() => { if (document.activeElement === f) f.blur(); window.focus(); }, 300); } }, 0));
+/* TikTok tells us when it starts playing */
+addEventListener("message", e => { if (!/tiktok\.com$/.test(new URL(e.origin).hostname)) return; const d = e.data || {}; if (d.type === "onStateChange" && d.value === 1) { const f = [...document.querySelectorAll('iframe[data-p="tt"]')].find(x => x.contentWindow === e.source); if (f && f !== current) stopOthers(f); } });
 render(); addEventListener("hashchange", render);
 }
 </script>
