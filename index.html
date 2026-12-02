@@ -3,55 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DJ Hub Player</title>
+<title>Videos You Should Make</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
-:root{--bg:#09090b;--panel:#131316;--line:#25252b;--fg:#efeff2;--muted:#9696a0;--blue:#1b9ef4;--pink:#ec329e;--violet:#e64bff;--tt:#25f4ee;--hot:#ffb020;color-scheme:dark}
+:root{--bg:#060a18;--card:#0e1428;--ink:#f2f4fa;--soft:#9aa3bd;--line:#1f2a48;--red:#ff2d3d;--blue:#3d7bff;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--fg);font:15px/1.5 "Archivo",Arial,sans-serif;padding:24px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));
-  background:radial-gradient(700px 420px at 8% -6%,color-mix(in srgb,var(--blue) 22%,transparent),transparent 65%),radial-gradient(760px 460px at 96% 4%,color-mix(in srgb,var(--pink) 20%,transparent),transparent 65%),var(--bg);background-attachment:fixed}
-.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
-h1{margin:0;font:400 clamp(34px,6vw,56px)/.9 "Archivo Black",Impact,sans-serif;text-transform:uppercase}
-h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--fg)}
-.sub{color:var(--muted);margin:6px 0 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.v{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;--c:var(--tt)}
-.v.ig{--c:var(--pink)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;font:700 12px "JetBrains Mono",monospace}
-.rank{color:var(--c)}
-.badge{background:var(--hot);color:#1a1000;border-radius:6px;padding:3px 8px;white-space:nowrap}
-.frame{position:relative;aspect-ratio:9/16;background:#000}
+body{margin:0;color:var(--ink);font:15px/1.5 Inter,Arial,sans-serif;padding:20px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));
+  background:radial-gradient(700px 420px at 6% -8%,rgba(255,45,61,.22),transparent 65%),radial-gradient(760px 460px at 96% 2%,rgba(61,123,255,.24),transparent 65%),var(--bg);background-attachment:fixed}
+.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{margin:0;font:900 clamp(30px,6vw,50px)/1 Archivo,Arial,sans-serif;letter-spacing:-.01em}
+h1 .r{color:var(--red)}h1 .b{color:var(--blue)}
+.sub{color:var(--soft);margin:6px 0 0;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.v{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.who{display:flex;align-items:center;gap:8px;font:700 14px Inter,sans-serif;color:var(--ink);text-decoration:none}
+.who svg{width:22px;height:22px;flex:none}
+.frame{position:relative;aspect-ratio:9/16;background:#000;border-radius:14px;overflow:hidden}
 .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.who{padding:10px 12px;font:700 13px "JetBrains Mono",monospace;display:flex;justify-content:space-between;gap:8px}
-.who a{color:var(--c);text-decoration:none}
-.who span{color:var(--muted);font-weight:500}
-.empty{border:1px dashed var(--line);border-radius:16px;padding:28px;color:var(--muted);text-align:center}
+.t{font:800 17px Inter,sans-serif;overflow-wrap:anywhere}
+.k{font-size:14px;color:var(--ink);overflow-wrap:anywhere}
+.n{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.c{font-size:13px;color:var(--soft);border-left:3px solid var(--red);padding-left:10px;overflow-wrap:anywhere}
+.c b{color:var(--ink);font-weight:700}
+.lab{font:800 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.back{position:sticky;top:max(10px,env(safe-area-inset-top,0px));z-index:5;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--bg);border:0;border-radius:999px;padding:10px 18px;min-height:44px;font:800 14px Inter,Arial,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.back[hidden]{display:none}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:28px;color:var(--soft);text-align:center}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><h1>DJ <em>Hub</em> Player</h1><p class="sub" id="sub">Your fastest-growing videos, playable.</p></header>
+  <a class="back" id="back" href="#" hidden>← Back to client hub</a>
+  <header><h1 id="h1"><span class="r">Videos</span> you should <span class="b">make</span></h1><p class="sub" id="sub"></p></header>
   <div class="grid" id="grid"></div>
 </div>
 <script>
 // Videos come in the URL hash (never sent to any server):
 // #v=tt:<tiktokId>:<handle>:<likesPerDay>,ig:<shortcode>:<handle>:<likesPerDay>
+// Optional &d=<JSON array, one entry per video: {t:title,k:hook,n:notes,c:caption,h:handle}>
+// Optional &title=<page heading>. Optional &back=<claude.ai URL>: shows a "Back to client hub" button.
 {
+const IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#igg)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1.1" fill="#fff"/></svg>', TT = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#000"/><path d="M13.6 5h2.3c.2 1.6 1.2 2.8 2.8 3v2.3c-1.1 0-2.1-.3-2.9-.9v4.9a4.1 4.1 0 1 1-4.1-4.1c.2 0 .4 0 .6.1v2.4a1.8 1.8 0 1 0 1.3 1.7V5z" fill="#25f4ee" transform="translate(-.6 -.4)"/><path d="M13.6 5h2.3c.2 1.6 1.2 2.8 2.8 3v2.3c-1.1 0-2.1-.3-2.9-.9v4.9a4.1 4.1 0 1 1-4.1-4.1c.2 0 .4 0 .6.1v2.4a1.8 1.8 0 1 0 1.3 1.7V5z" fill="#fe2c55" transform="translate(.6 .4)"/><path d="M13.6 5h2.3c.2 1.6 1.2 2.8 2.8 3v2.3c-1.1 0-2.1-.3-2.9-.9v4.9a4.1 4.1 0 1 1-4.1-4.1c.2 0 .4 0 .6.1v2.4a1.8 1.8 0 1 0 1.3 1.7V5z" fill="#fff"/></svg>';
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ok = s => /^[A-Za-z0-9_.-]{1,64}$/.test(s);
 function render(){
-  const raw = new URLSearchParams(location.hash.slice(1)).get("v") || "";
-  const list = raw.split(",").map(x => x.split(":")).filter(([p, id, h]) => (p === "tt" || p === "ig") && ok(id) && (!h || ok(h)));
+  const params = new URLSearchParams(location.hash.slice(1));
+  const raw = params.get("v") || "";
+  const back = params.get("back") || "", b = document.getElementById("back");
+  if (/^https:\/\/claude\.ai\//.test(back)) {
+    b.hidden = false; b.href = back;
+    b.onclick = e => { e.preventDefault(); try { window.close(); } catch (_) {} setTimeout(() => { location.href = back; }, 250); };
+  } else b.hidden = true;
+  const title = (params.get("title") || "").slice(0, 60), h1 = document.getElementById("h1");
+  if (title) { h1.textContent = title; document.title = title; }
+  let meta = []; try { meta = JSON.parse(params.get("d") || "[]"); if (!Array.isArray(meta)) meta = []; } catch (_) {}
+  const list = raw.split(",").map((x, i) => [...x.split(":"), meta[i] || {}]).filter(([p, id, h]) => (p === "tt" || p === "ig") && ok(id) && (!h || ok(h)));
   const g = document.getElementById("grid");
-  if (!list.length) { g.innerHTML = `<div class="empty">Open this from the <b>Watch</b> button in your DJ Hub to play your top videos here.</div>`; return; }
-  document.getElementById("sub").textContent = `${list.length} videos, ranked by likes per day since posting.`;
-  g.innerHTML = list.map(([p, id, h, lpd], i) => {
+  if (!list.length) { g.innerHTML = `<div class="empty">Open this from the <b>Play</b> button in your client hub.</div>`; return; }
+  document.getElementById("sub").textContent = `${list.length} ${list.length === 1 ? "video" : "videos"}`;
+  g.innerHTML = list.map(([p, id, h, lpd, m]) => {
+    const hd = h || (ok(String(m.h || "")) ? m.h : "");
     const src = p === "tt" ? `https://www.tiktok.com/embed/v2/${id}` : `https://www.instagram.com/reel/${id}/embed`;
-    const url = p === "tt" ? `https://www.tiktok.com/@${h || "_"}/video/${id}` : `https://www.instagram.com/reel/${id}/`;
-    return `<div class="v ${p === "ig" ? "ig" : ""}"><div class="top"><span class="rank">#${i + 1} · ${p === "tt" ? "TikTok" : "Reel"}</span>${lpd ? `<span class="badge">${esc(lpd)} likes/day</span>` : ""}</div>
+    const url = p === "tt" ? `https://www.tiktok.com/@${hd || "_"}/video/${id}` : `https://www.instagram.com/reel/${id}/`;
+    const s = k => String(m[k] || "").slice(0, 600);
+    return `<div class="v"><a class="who" href="${esc(url)}" target="_blank" rel="noopener">${p === "tt" ? TT : IG}${hd ? "@" + esc(hd) : (p === "tt" ? "TikTok" : "Instagram")}</a>
       <div class="frame"><iframe src="${esc(src)}" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
-      <div class="who">${h ? `<a href="${esc(url)}" target="_blank" rel="noopener">@${esc(h)}</a>` : "<span></span>"}<a href="${esc(url)}" target="_blank" rel="noopener"><span>Open ↗</span></a></div></div>`;
+      ${s("t") ? `<div class="t">${esc(s("t"))}</div>` : ""}
+      ${s("k") ? `<div><div class="lab">Hook</div><div class="k">${esc(s("k"))}</div></div>` : ""}
+      ${s("n") ? `<div><div class="lab">Notes</div><div class="n">${esc(s("n"))}</div></div>` : ""}
+      ${s("c") ? `<div class="c"><b>${hd ? "@" + esc(hd) : "Caption"}:</b> ${esc(s("c"))}</div>` : ""}</div>`;
   }).join("");
 }
 render(); addEventListener("hashchange", render);
