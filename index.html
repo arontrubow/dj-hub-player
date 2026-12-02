@@ -27,6 +27,11 @@ h1 .r{color:var(--red)}h1 .b{color:var(--blue)}
 .c{font-size:13px;color:var(--soft);border-left:3px solid var(--red);padding-left:10px;overflow-wrap:anywhere}
 .c b{color:var(--ink);font-weight:700}
 .cpy{align-self:flex-start;background:#0f1d3d;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:32px;font:700 12px Inter,sans-serif;cursor:pointer}
+.v.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:16px;align-items:start;border-color:var(--red);padding:16px}
+.v.big .who,.v.big .frame{grid-column:1}.v.big .who{grid-row:1}.v.big .frame{grid-row:2/span 20}
+.v.big>:not(.who):not(.frame){grid-column:2}
+.v.big .t{font-size:24px}.v.big .k{font-size:16px}
+@media (max-width:720px){.v.big{display:flex}}
 .lab{font:800 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
 .back{position:sticky;top:max(10px,env(safe-area-inset-top,0px));z-index:5;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--bg);border:0;border-radius:999px;padding:10px 18px;min-height:44px;font:800 14px Inter,Arial,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .back[hidden]{display:none}
@@ -63,12 +68,13 @@ function render(){
   const g = document.getElementById("grid");
   if (!list.length) { g.innerHTML = `<div class="empty">Open this from the <b>Play</b> button in your client hub.</div>`; return; }
   document.getElementById("sub").textContent = `${list.length} ${list.length === 1 ? "video" : "videos"}`;
-  g.innerHTML = list.map(([p, id, h, lpd, m]) => {
+  const big = params.get("big") === "1";
+  g.innerHTML = list.map(([p, id, h, lpd, m], i) => {
     const hd = h || (ok(String(m.h || "")) ? m.h : "");
     const src = p === "tt" ? `https://www.tiktok.com/embed/v2/${id}` : `https://www.instagram.com/reel/${id}/embed`;
     const url = p === "tt" ? `https://www.tiktok.com/@${hd || "_"}/video/${id}` : `https://www.instagram.com/reel/${id}/`;
     const s = k => String(m[k] || "").slice(0, 600);
-    return `<div class="v"><a class="who" href="${esc(url)}" target="_blank" rel="noopener">${p === "tt" ? TT : IG}${hd ? "@" + esc(hd) : (p === "tt" ? "TikTok" : "Instagram")}</a>
+    return `<div class="v${big && i === 0 ? " big" : ""}"><a class="who" href="${esc(url)}" target="_blank" rel="noopener">${p === "tt" ? TT : IG}${hd ? "@" + esc(hd) : (p === "tt" ? "TikTok" : "Instagram")}</a>
       <div class="frame"><iframe src="${esc(src)}" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
       ${s("t") ? `<div class="t">${esc(s("t"))}</div>` : ""}
       ${s("k") ? `<div><div class="lab">Hook</div><div class="k">${esc(s("k"))}</div></div>` : ""}
