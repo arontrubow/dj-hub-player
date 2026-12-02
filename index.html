@@ -24,7 +24,7 @@ h1 .r{color:var(--red)}h1 .b{color:var(--blue)}
 .t{font:800 17px Inter,sans-serif;overflow-wrap:anywhere}
 .k{font-size:14px;color:var(--ink);overflow-wrap:anywhere}
 .n{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
-.c{font-size:13px;color:var(--soft);border-left:3px solid var(--red);padding-left:10px;overflow-wrap:anywhere}
+.c{white-space:pre-line;font-size:14px;color:var(--ink);font-weight:600;border-left:3px solid var(--red);padding-left:10px;overflow-wrap:anywhere}
 .c b{color:var(--ink);font-weight:700}
 .cpy{align-self:flex-start;justify-self:start;background:#0f1d3d;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:32px;font:700 12px Inter,sans-serif;cursor:pointer}
 .v.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:16px;align-items:start;border-color:var(--red);padding:16px}
@@ -80,7 +80,7 @@ function render(){
       ${s("t") ? `<div class="t">${esc(s("t"))}</div>` : ""}
       ${s("k") ? `<div><div class="lab">Hook</div><div class="k">${esc(s("k"))}</div></div>` : ""}
       ${s("n") ? `<div><div class="lab">Notes</div><div class="n">${esc(s("n"))}</div></div>` : ""}
-      ${s("c") ? `<button type="button" class="cpy" data-copy="${esc(s("c"))}">📋 Copy caption</button><div class="c"><b>${hd ? "@" + esc(hd) : "Caption"}:</b> ${esc(s("c"))}</div>` : ""}</div>`;
+      ${s("c") ? `<div><div class="lab">On-screen user caption</div><button type="button" class="cpy" data-copy="${esc(s("c"))}" style="margin:6px 0">📋 Copy caption</button><div class="c">${esc(s("c"))}</div></div>` : ""}</div>`;
   }).join("");
   if (big && list.length > 1) g.children[0].insertAdjacentHTML("afterend", `<h2 class="more">${/reference/i.test(title) ? "Other reference videos" : "Other ideas"}</h2>`);
 }
