@@ -58,7 +58,7 @@ function render(){
   const title = (params.get("title") || "").slice(0, 60), h1 = document.getElementById("h1");
   if (title) { h1.textContent = title; document.title = title; }
   let meta = []; try { meta = JSON.parse(params.get("d") || "[]"); if (!Array.isArray(meta)) meta = []; } catch (_) {}
-  const list = raw.split(",").map((x, i) => [...x.split(":"), meta[i] || {}]).filter(([p, id, h]) => (p === "tt" || p === "ig") && ok(id) && (!h || ok(h)));
+  const list = raw.split(",").map((x, i) => { const [p, id, h = "", lpd = ""] = x.split(":"); return [p, id, h, lpd, meta[i] || {}]; }).filter(([p, id, h]) => (p === "tt" || p === "ig") && ok(id) && (!h || ok(h)));
   const g = document.getElementById("grid");
   if (!list.length) { g.innerHTML = `<div class="empty">Open this from the <b>Play</b> button in your client hub.</div>`; return; }
   document.getElementById("sub").textContent = `${list.length} ${list.length === 1 ? "video" : "videos"}`;
